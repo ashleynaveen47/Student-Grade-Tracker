@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GradeTrack | Student Grade Management</title>
+
+    <meta name="description"
+          content="Professional Student Grade Management and Performance Tracking System">
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="logo">GradeTrack.</h2>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ Dashboard</a>
+            <a href="#students">♙ Students</a>
+            <a href="#add-student">＋ Add Student</a>
+            <a href="#analytics">▤ Analytics</a>
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="header" id="dashboard">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your student performance overview.</p>
+            </div>
+
+            <div class="status-badge">
+                ● System Online
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Class Average</h3>
+                <h2 id="average">0.00</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Highest Score</h3>
+                <h2 id="highest">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Lowest Score</h3>
+                <h2 id="lowest">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- ADD STUDENT -->
+        <section class="form-card" id="add-student">
+
+            <h2 id="formTitle">Add New Student</h2>
+
+            <form id="studentForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Student Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter student name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter email address"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject1">Subject 1 Marks</label>
+                        <input
+                            type="number"
+                            id="subject1"
+                            placeholder="Enter marks"
+                            min="0"
+                            max="100"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject2">Subject 2 Marks</label>
+                        <input
+                            type="number"
+                            id="subject2"
+                            placeholder="Enter marks"
+                            min="0"
+                            max="100"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject3">Subject 3 Marks</label>
+                        <input
+                            type="number"
+                            id="subject3"
+                            placeholder="Enter marks"
+                            min="0"
+                            max="100"
+                            required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" id="submitBtn">
+                        Add Student
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn-secondary"
+                        id="cancelBtn">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- STUDENT RECORDS -->
+        <section class="table-card" id="students">
+
+            <h2>Student Records</h2>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search by student name or email...">
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Subject 1</th>
+                            <th>Subject 2</th>
+                            <th>Subject 3</th>
+                            <th>Average</th>
+                            <th>Grade</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentList">
+
+                        <tr>
+                            <td colspan="9" style="text-align:center;">
+                                Loading student records...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- PERFORMANCE ANALYTICS -->
+        <section class="chart-card" id="analytics">
+
+            <div class="chart-heading">
+
+                <h2>Student Performance Analytics</h2>
+
+                <p>
+                    Compare subject-wise marks for all registered students.
+                </p>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="performanceChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <p>
+                © 2026 GradeTrack. All Rights Reserved.
+            </p>
+
+            <p>
+                Developed using Java, Spring Boot, HTML, CSS and JavaScript.
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- CHART.JS LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- SEPARATE CHART FILE -->
+    <script src="/js/chart.js"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="/js/script.js"></script>
+
+</body>
+
+</html>
